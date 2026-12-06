@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>task5</name>
+  <version>1.0.0</version>
+  <description>AirHUST 2026 第五关：点云处理、避障与任务状态机、视觉识别</description>
+  <maintainer email="airhust@example.com">AirHUST</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>roscpp</depend>
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>mavros_msgs</depend>
+  <depend>gazebo_msgs</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+</package>

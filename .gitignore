@@ -1,0 +1,6 @@
+build/
+devel/
+install/
+__pycache__/
+*.pyc
+src/airhust_complete_mission/

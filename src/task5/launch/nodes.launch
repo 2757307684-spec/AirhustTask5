@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="cloud_topic"  default="/cloud_registered"/>
+  <arg name="camera_topic" default="/usb_cam/image_raw"/>
+  <arg name="auto_arm"     default="true"/>
+  <!-- 已经有别的节点发 /cloud_registered 时设为 false -->
+  <arg name="start_mapper" default="true"/>
+  <!-- world -> local：local = world + (9.5, 4.0) -->
+  <arg name="offset_x" default="9.5"/>
+  <arg name="offset_y" default="4.0"/>
+
+  <!-- /livox/lidar -> /cloud_registered。不指定 model_name 会取到 model_states 里的第二个模型（墙）；
+       体素 0.2 m 会让方环边框只剩很少的点，这里关掉，cloud 节点自己降采样 -->
+  <include if="$(arg start_mapper)" file="$(find simulation)/launch/cloud_register_mapping.launch">
+    <arg name="model_name" value="iris"/>
+    <arg name="voxel_leaf_size" value="0.0"/>
+  </include>
+
+  <node pkg="task5" type="cloud" name="cloud" output="screen">
+    <param name="cloud_topic" value="$(arg cloud_topic)"/>
+    <param name="offset_x" value="$(arg offset_x)"/>
+    <param name="offset_y" value="$(arg offset_y)"/>
+  </node>
+
+  <node pkg="task5" type="avoidance" name="avoidance" output="screen">
+    <param name="auto_arm" value="$(arg auto_arm)"/>
+    <param name="cloud_topic" value="$(arg cloud_topic)"/>
+    <param name="cloud_offset_x" value="$(arg offset_x)"/>
+    <param name="cloud_offset_y" value="$(arg offset_y)"/>
+  </node>
+
+  <node pkg="task5" type="vision.py" name="vision" output="screen">
+    <param name="camera_topic" value="$(arg camera_topic)"/>
+    <param name="template_dir" value="$(find task5)/templates"/>
+  </node>
+</launch>
